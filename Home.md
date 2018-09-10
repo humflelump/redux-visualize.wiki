@@ -1,4 +1,4 @@
-# What its for
+# What it's for
 It is used easily visualize the dependency graph of a javascript application. It is specially targeted towards react/redux/reselect applications however it will be useful for any javascript application written in a functional style.
 
 # How to use it
@@ -36,5 +36,21 @@ const mySelector_ = createSelector([stateVar], myFunction_);
 const mySelector = graph.vis(mySelector_);
 ```
 
+## Use on a reselect selector
+```
+import graph from 'redux-visualize';
+import createAsyncSelector from 'async-selector';
+
+const stateVar = state => state.x;
+
+async function myAsyncFunction_(x) {
+  return x + 15;
+}
+const mySelector_ = createAsyncSelector({
+  sync: x => 0,
+  async: myAsyncFunction_,
+}, stateVar); 
+const mySelector = graph.vis(mySelector_);
+```
 
 
