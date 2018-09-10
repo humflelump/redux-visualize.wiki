@@ -13,14 +13,14 @@ This library was designed to be a user friendly as possible. The entire dependen
 
 
 ## Use on a function
-`
+```
 import graph from 'redux-visualize';
 
 function myFunction_(x) {
   return x + 15;
 }
 const myFunction = graph.vis(myFunction_);
-`
+```
 
 
 
