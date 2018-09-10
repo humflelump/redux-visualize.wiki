@@ -22,5 +22,19 @@ function myFunction_(x) {
 const myFunction = graph.vis(myFunction_);
 ```
 
+## Use on a reselect selector
+```
+import graph from 'redux-visualize';
+import { createSelector } from 'reselect';
+
+const stateVar = state => state.x;
+
+function myFunction_(x) {
+  return x + 15;
+}
+const mySelector_ = createSelector([stateVar], myFunction_); 
+const mySelector = graph.vis(mySelector_);
+```
+
 
 
