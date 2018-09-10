@@ -11,6 +11,19 @@ This library create a dependency graph where each node is one of the following:
 
 This library was designed to be a user friendly as possible. The entire dependency graph is generated at runtime with a minimum of user input. All you have to do is wrap any code you want to be included in the dependency graph in the `graph.vis()` method.
 
+## Initial setup
+```
+import { createStore } from 'redux';
+import reducer from './reducers';
+import graph from './vis2/vis';
+
+const store = graph.watchReduxStore(createStore(reducer));
+
+store.subscribe(() => {
+  // Optionally update the chrome extension every time a dispatch is invoked.
+  graph.displayGraphInExtension();
+});
+```
 
 ## Use on a function
 ```
