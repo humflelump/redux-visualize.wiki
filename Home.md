@@ -106,6 +106,23 @@ function watchReduxStore(store) {
   return store;
 }
 ```
+## React Components
+The call stack technique won't work on React components because they don't work that way (Neither does tracking the lifecycle methods). Instead we can use the React [Context API](https://reactjs.org/docs/context.html) to tell any child components what their parent component is.
 
+```
+function listen(Component) {
+  return (props) => <ParentContext.Consumer>
+  {
+    (parent) => {
+      const parentNode = self.getNodeById(parent);
+      parentNode.addDependency(node);
 
+      return <ParentContext.Provider value={node}>
+        <Component {...props} />
+      </ParentContext.Provider>
+    }
+  }
+  </ParentContext.Consumer>
+}
+```
 
