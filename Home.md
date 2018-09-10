@@ -9,7 +9,18 @@ This library create a dependency graph where each node is one of the following:
 * async-selector selector
 * redux state variable
 
-This library was designed to be a user friendly as possible. The entire dependency graph is generated at runtime with a minimum of user input. All you have to do is wrap any code you want to be included in the dependency graph in the `graph.vis` method.
+This library was designed to be a user friendly as possible. The entire dependency graph is generated at runtime with a minimum of user input. All you have to do is wrap any code you want to be included in the dependency graph in the `graph.vis()` method.
+
+
+## Use on a function
+`
+import graph from 'redux-visualize';
+
+function myFunction_(x) {
+  return x + 15;
+}
+const myFunction = graph.vis(myFunction_);
+`
 
 
 
