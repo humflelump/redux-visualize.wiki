@@ -1,0 +1,15 @@
+# What its for
+It is used easily visualize the dependency graph of a javascript application. It is specially targeted towards react/redux/reselect applications however it will be useful for any javascript application written in a functional style.
+
+# How to use it
+This library create a dependency graph where each node is one of the following:
+* plain javascript function
+* react-redux connected Component
+* reselect selector
+* async-selector selector
+* redux state variable
+
+This library was designed to be a user friendly as possible. The entire dependency graph is generated at runtime with a minimum of user input. All you have to do is wrap any code you want to be included in the dependency graph in the `graph.vis` method.
+
+
+
