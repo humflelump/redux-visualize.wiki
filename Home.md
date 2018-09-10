@@ -125,3 +125,19 @@ function listen(Component) {
 }
 ```
 
+## Getting node names
+the `graph.vis()` method has an optional second parameter for specifying what the name of the node. If that isn't provided it will try to guess a name based on the information provided. If it can't guess the name, it will just use a default name;
+```
+function getFunctionName(func, defaultName=null) {
+    if (typeof defaultName === 'string') return defaultName;
+    if (func && func.name && func.name !== '') return func.name;
+    return constants.DEFAULT_NAME;
+}
+
+function getNameFromComponent(comp, defaultName=null) {
+    if (typeof defaultName === 'string') return defaultName;
+    if (comp && comp.constructor && comp.constructor.name !== 'Function') return comp.constructor.name;
+    if (comp && comp.name !== '') return comp.name;
+    return constants.DEFAULT_NAME;
+}
+```
