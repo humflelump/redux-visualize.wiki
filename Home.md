@@ -114,8 +114,7 @@ function listen(Component) {
   return (props) => <ParentContext.Consumer>
   {
     (parent) => {
-      const parentNode = self.getNodeById(parent);
-      parentNode.addDependency(node);
+      parent.setDependency(node);
 
       return <ParentContext.Provider value={node}>
         <Component {...props} />
