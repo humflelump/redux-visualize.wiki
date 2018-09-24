@@ -1,10 +1,19 @@
 # What it's for
-It is used easily visualize the dependency graph of a javascript application. It is specially targeted towards react/redux/reselect applications however it will be useful for any javascript application written in a functional style.
+It is used easily visualize the dependency graph of a javascript application. It is specially targeted towards react/redux/reselect applications however it can be useful to just about any web application.
+
+Questions it answers:
+* What is the overall architecture of the application
+* Which components are dependent on a given state variable
+* Which state variables are dependencies of a given component
+* Which selectors are having performance issues
+* What is the current value cached inside of a selector
+* Which file is the parent component in
 
 # How to use it
 This library create a dependency graph where each node is one of the following:
 * plain javascript function
 * react-redux connected Component
+* Normal React Component
 * reselect selector
 * async-selector selector
 * redux state variable
