@@ -18,8 +18,6 @@ This library creates a dependency graph where each node is one of the following:
 * async-selector selector
 * redux state variable
 
-To add a node to the dependency graph, just call graph.add() on the item.
-
 ## Initial setup
 ```
 import { createStore } from 'redux';
