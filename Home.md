@@ -10,15 +10,15 @@ Questions it answers:
 * Which file is the parent component in
 
 # How to use it
-This library create a dependency graph where each node is one of the following:
+This library creates a dependency graph where each node is one of the following:
 * plain javascript function
-* react-redux connected Component
-* Normal React Component
+* react-redux connected component
+* normal react component
 * reselect selector
 * async-selector selector
 * redux state variable
 
-This library was designed to be a user friendly as possible. The entire dependency graph is generated at runtime with a minimum of user input. All you have to do is wrap any code you want to be included in the dependency graph in the `graph.vis()` method.
+To add a node to the dependency graph, just call graph.add() on the item.
 
 ## Initial setup
 ```
