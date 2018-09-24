@@ -39,7 +39,7 @@ import graph from 'redux-visualize';
 function myFunction_(x) {
   return x + 15;
 }
-const myFunction = graph.vis(myFunction_);
+const myFunction = graph.add(myFunction_);
 ```
 
 ## Use on a reselect selector
@@ -52,7 +52,7 @@ const stateVar = state => state.x;
 function myFunction_(x) {
   return x + 15;
 }
-const mySelector = graph.vis(createSelector)([stateVar], myFunction_); 
+const mySelector = graph.add(createSelector)([stateVar], myFunction_); 
 ```
 
 ## Use on a async-selector selector
@@ -65,7 +65,7 @@ const stateVar = state => state.x;
 async function myAsyncFunction_(x) {
   return x + 15;
 }
-const mySelector_ = graph.vis(createAsyncSelector)({
+const mySelector_ = graph.add(createAsyncSelector)({
   sync: x => 0,
   async: myAsyncFunction_,
 }, stateVar); 
@@ -82,7 +82,7 @@ const MyComponent = props => <div />
 
 const mapState = state => ({});
 
-const MyConnectedComponent = graph.vis(connect)(mapState, null)(MyComponent);
+const MyConnectedComponent = graph.add(connect)(mapState, null)(MyComponent);
 ```
 # How it works
 ## Basics
