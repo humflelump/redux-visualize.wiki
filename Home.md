@@ -19,6 +19,10 @@ This library creates a dependency graph where each node is one of the following:
 * redux state variable
 
 ## Initial setup
+
+First install the [Chrome Extension](https://chrome.google.com/webstore/detail/redux-visualize/pmpgeljjhciaifaipibkhljkppdagkea)
+
+Next connect the redux store and add any nodes to the graph
 ```
 import { createStore } from 'redux';
 import reducer from './reducers';
