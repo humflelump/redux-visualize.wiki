@@ -22,18 +22,17 @@ This library creates a dependency graph where each node is one of the following:
 
 First install the [Chrome Extension](https://chrome.google.com/webstore/detail/redux-visualize/pmpgeljjhciaifaipibkhljkppdagkea)
 
-Next connect the redux store and add any nodes to the graph
+Next enhance the store to enable time-travel debugging and include state variables in the dependency graph.
 ```
 import { createStore } from 'redux';
 import reducer from './reducers';
-import graph from './vis2/vis';
 
-const store = graph.watchReduxStore(createStore(reducer));
+const store = createStore(
+  reducer,
+  undefined,
+  createStore => window.graph.enhanceCreateStore(createStore),
+);
 
-store.subscribe(() => {
-  // Optionally update the chrome extension every time a dispatch is invoked.
-  graph.displayGraphInExtension();
-});
 ```
 
 ## Use on a function
@@ -43,7 +42,7 @@ import graph from 'redux-visualize';
 function myFunction_(x) {
   return x + 15;
 }
-const myFunction = graph.add(myFunction_);
+const myFunction = window.graph.add(myFunction_);
 ```
 
 ## Use on a reselect selector
@@ -56,7 +55,7 @@ const stateVar = state => state.x;
 function myFunction_(x) {
   return x + 15;
 }
-const mySelector = graph.add(createSelector)([stateVar], myFunction_); 
+const mySelector = window.graph.add(createSelector)([stateVar], myFunction_); 
 ```
 
 ## Use on a async-selector selector
@@ -69,7 +68,7 @@ const stateVar = state => state.x;
 async function myAsyncFunction_(x) {
   return x + 15;
 }
-const mySelector_ = graph.add(createAsyncSelector)({
+const mySelector_ = window.graph.add(createAsyncSelector)({
   sync: x => 0,
   async: myAsyncFunction_,
 }, stateVar); 
@@ -86,7 +85,7 @@ const MyComponent = props => <div />
 
 const mapState = state => ({});
 
-const MyConnectedComponent = graph.add(connect)(mapState, null)(MyComponent);
+const MyConnectedComponent = window.graph.add(connect)(mapState, null)(MyComponent);
 ```
 # How it works
 ## Basics
