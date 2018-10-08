@@ -87,6 +87,36 @@ const mapState = state => ({});
 
 const MyConnectedComponent = window.graph.add(connect)(mapState, null)(MyComponent);
 ```
+
+## Long-term use
+There are two problems with approach shown above. Firstly, this code will break for anyone who doesn't have the chrome extension. Secondly, this code will be very hard to remove when used in a production environment. To handle this, it is recommended to create a file which handles these issue and export the required functions. For example:
+```
+function isInProduction() {
+  // Whatever logic you need
+  return process.env.REACT_APP_ENV === 'production';
+}
+
+// These methods will do nothing, and can be used in production
+const noopGraph = {
+  enhanceCreateStore: f => f,
+  add: f => f,
+};
+
+// This is the actual object injected by the extension
+const realGraph = window.graph;
+
+const graph = isInProduction() && realGraph ? realGraph : noopGraph;
+
+export function add(f) {
+  return graph.add(f);
+}
+
+export function enhance(createStore) {
+  return graph.enhanceCreateStore(createStore);
+}
+```
+
+
 # How it works
 ## Basics
 The basic idea is that it uses the function call stack to construct the dependency graph by injecting listeners into any functions the user wants. 
